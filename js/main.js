@@ -425,15 +425,15 @@
       if (!b || b.dataset.filter === current) return;
       current = b.dataset.filter;
       $$(".filter-btn", bar).forEach(function (x) { x.setAttribute("aria-selected", x === b); });
-      var cards = $$(".art-card", grid);
-      cards.forEach(function (c) {
+      var shown = 0;
+      $$(".art-card", grid).forEach(function (c) {
         var match = current === "all" || c.dataset.cat === current;
+        c.classList.remove("pop");
+        c.hidden = !match;
         if (match) {
-          if (c.hidden) { c.hidden = false; c.classList.add("hide"); void c.offsetWidth; }
-          c.classList.remove("hide");
-        } else {
-          c.classList.add("hide");
-          setTimeout(function () { if (c.classList.contains("hide")) c.hidden = true; }, 380);
+          c.style.setProperty("--i", shown++);
+          void c.offsetWidth;
+          c.classList.add("pop");
         }
       });
     });
