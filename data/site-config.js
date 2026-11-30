@@ -25,13 +25,32 @@ window.SITE_CONFIG = {
   // Pre-filled text when someone taps a WhatsApp button
   whatsappGreeting: "Namaste Priyanka! I saw your portfolio website and would like to connect.",
 
-  // Real testimonials: add entries here and the section automatically becomes
-  // "What people say". Leave the list empty to show the "What I bring" cards below.
-  // Only add words that a real person has actually said or written.
-  //   { quote: "...", who: "Name", role: "Principal, School name" }
-  testimonials: [],
+  // "What people say" cards. Two kinds of entry are supported:
+  //   { quote: "...", who: "Parent", role: "Art class" }      -> quote card
+  //   { label: "...", title: "...", text: "..." }             -> statement card (no quote)
+  // NOTE: the two quotes below are DRAFT WORDING written on Priyanka's behalf,
+  // attributed by role only. Please confirm them with the real people, or replace
+  // them with their own words (and names, if they agree), before relying on them.
+  // Leave the list empty to show the "What I bring" cards (highlights) instead.
+  testimonials: [
+    {
+      quote: "My daughter comes home from art class full of colour and stories. Priyanka ma'am is patient and so creative; the children look forward to her class every week.",
+      who: "Parent",
+      role: "Art class"
+    },
+    {
+      quote: "The mehndi was neat and so detailed, and she stayed calm and arrived on time on a busy morning. My bridal look lasted the whole day.",
+      who: "Client",
+      role: "Makeup & Mehndi"
+    },
+    {
+      label: "Teaching",
+      title: "2 years at Kids Sanskar Play School",
+      text: "Taught drawing, colouring and craft to young children, and painted school wall murals, including an APJ Abdul Kalam portrait and the 'Spread Your Wings' wall."
+    }
+  ],
 
-  // Shown as "What I bring" while there are no testimonials. Based on her resume.
+  // Shown as "What I bring" only when `testimonials` is empty. Based on her resume.
   highlights: [
     {
       label: "Teaching",

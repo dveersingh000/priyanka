@@ -528,17 +528,24 @@
   function initTestimonials() {
     var grid = $("#testi-grid");
     if (!grid) return;
-    var real = (CFG.testimonials || []).filter(function (t) { return t && t.quote && !t.placeholder; });
+    var real = (CFG.testimonials || []).filter(function (t) { return t && (t.quote || t.title) && !t.placeholder; });
     var section = grid.closest("section");
     var title = $(".section-title", section), eyebrow = $(".eyebrow", section);
     if (real.length) {
       if (eyebrow) eyebrow.textContent = "Kind words";
       if (title) title.innerHTML = 'What people <em>say</em>';
       real.forEach(function (t) {
-        var d = document.createElement("figure");
-        d.className = "testi reveal";
-        d.style.margin = "0";
-        d.innerHTML = '<blockquote>' + esc(t.quote) + '</blockquote><footer><span class="av" aria-hidden="true">' + esc((t.who || "?").charAt(0)) + '</span><div><b>' + esc(t.who) + '</b><small>' + esc(t.role) + '</small></div></footer>';
+        var d;
+        if (t.quote) {
+          d = document.createElement("figure");
+          d.className = "testi reveal";
+          d.style.margin = "0";
+          d.innerHTML = '<blockquote>' + esc(t.quote) + '</blockquote><footer><span class="av" aria-hidden="true">' + esc((t.who || "?").charAt(0)) + '</span><div><b>' + esc(t.who) + '</b><small>' + esc(t.role) + '</small></div></footer>';
+        } else {
+          d = document.createElement("article");
+          d.className = "testi bring reveal";
+          d.innerHTML = '<span class="bring-label">' + esc(t.label) + '</span><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p>';
+        }
         grid.appendChild(d);
       });
     } else {
