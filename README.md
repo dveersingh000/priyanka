@@ -69,11 +69,11 @@ The contact form has no server: it opens WhatsApp (or the email app) with the me
 ## SEO
 
 The page title, description, Open Graph tags and JSON-LD are in the `<head>` of `index.html`. The canonical / social URLs assume
-`https://dveersingh000.github.io/priyanka-yadav-art-portfolio/` — **search for that URL in `index.html` and replace it** if you deploy somewhere else (e.g. a custom domain).
+`https://dveersingh000.github.io/priyanka/` — **search for that URL in `index.html` and replace it** if you deploy somewhere else (e.g. a custom domain).
 
 ## Deploy (free)
 
-**GitHub Pages (automatic):** `.github/workflows/pages.yml` deploys the site on every push to `main`. One-time setup: repo → *Settings → Pages → Build and deployment → Source: **GitHub Actions***. The site appears at `https://dveersingh000.github.io/priyanka-yadav-art-portfolio/`. All asset paths are relative, so it works under that sub-path.
+**GitHub Pages (automatic):** `.github/workflows/pages.yml` deploys the site on every push to `main`. One-time setup: repo → *Settings → Pages → Build and deployment → Source: **GitHub Actions***. The site appears at `https://dveersingh000.github.io/priyanka/`. All asset paths are relative, so it works under that sub-path.
 
 **Vercel:** *Add New → Project →* import the repo → Framework preset **Other** → leave build command empty and output directory as the root → Deploy.
 
