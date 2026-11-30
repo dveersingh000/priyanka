@@ -73,7 +73,7 @@ The page title, description, Open Graph tags and JSON-LD are in the `<head>` of 
 
 ## Deploy (free)
 
-**GitHub Pages:** repo → *Settings → Pages → Build and deployment → Deploy from a branch* → choose your main branch and `/ (root)` → Save. The site appears at `https://<user>.github.io/priyanka-yadav-art-portfolio/`.
+**GitHub Pages (automatic):** `.github/workflows/pages.yml` deploys the site on every push to `main`. One-time setup: repo → *Settings → Pages → Build and deployment → Source: **GitHub Actions***. The site appears at `https://dveersingh000.github.io/priyanka-yadav-art-portfolio/`. All asset paths are relative, so it works under that sub-path.
 
 **Vercel:** *Add New → Project →* import the repo → Framework preset **Other** → leave build command empty and output directory as the root → Deploy.
 
