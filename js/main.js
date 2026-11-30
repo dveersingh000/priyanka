@@ -528,15 +528,31 @@
   function initTestimonials() {
     var grid = $("#testi-grid");
     if (!grid) return;
-    var list = CFG.testimonials || [];
-    if (!list.length) { grid.closest("section").remove(); return; }
-    list.forEach(function (t) {
-      var d = document.createElement("figure");
-      d.className = "testi reveal" + (t.placeholder ? " is-ph" : "");
-      d.style.margin = "0";
-      d.innerHTML = '<blockquote>' + esc(t.quote) + '</blockquote><footer><span class="av" aria-hidden="true">' + esc((t.who || "?").charAt(0)) + '</span><div><b>' + esc(t.who) + '</b><small>' + esc(t.role) + '</small></div></footer>';
-      grid.appendChild(d);
-    });
+    var real = (CFG.testimonials || []).filter(function (t) { return t && t.quote && !t.placeholder; });
+    var section = grid.closest("section");
+    var title = $(".section-title", section), eyebrow = $(".eyebrow", section);
+    if (real.length) {
+      if (eyebrow) eyebrow.textContent = "Kind words";
+      if (title) title.innerHTML = 'What people <em>say</em>';
+      real.forEach(function (t) {
+        var d = document.createElement("figure");
+        d.className = "testi reveal";
+        d.style.margin = "0";
+        d.innerHTML = '<blockquote>' + esc(t.quote) + '</blockquote><footer><span class="av" aria-hidden="true">' + esc((t.who || "?").charAt(0)) + '</span><div><b>' + esc(t.who) + '</b><small>' + esc(t.role) + '</small></div></footer>';
+        grid.appendChild(d);
+      });
+    } else {
+      var bring = CFG.highlights || [];
+      if (!bring.length) { section.remove(); return; }
+      if (eyebrow) eyebrow.textContent = "At a glance";
+      if (title) title.innerHTML = 'What I <em>bring</em>';
+      bring.forEach(function (h) {
+        var d = document.createElement("article");
+        d.className = "testi bring reveal";
+        d.innerHTML = '<span class="bring-label">' + esc(h.label) + '</span><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p>';
+        grid.appendChild(d);
+      });
+    }
     observeNew($$(".reveal", grid));
   }
 

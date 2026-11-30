@@ -25,26 +25,28 @@ window.SITE_CONFIG = {
   // Pre-filled text when someone taps a WhatsApp button
   whatsappGreeting: "Namaste Priyanka! I saw your portfolio website and would like to connect.",
 
-  // Testimonials: replace the placeholders with real words from a principal,
-  // a parent, a student or a client, and set placeholder to false.
-  testimonials: [
+  // Real testimonials: add entries here and the section automatically becomes
+  // "What people say". Leave the list empty to show the "What I bring" cards below.
+  // Only add words that a real person has actually said or written.
+  //   { quote: "...", who: "Name", role: "Principal, School name" }
+  testimonials: [],
+
+  // Shown as "What I bring" while there are no testimonials. Based on her resume.
+  highlights: [
     {
-      placeholder: true,
-      quote: "Add a few warm words from a school principal or colleague about Priyanka's classroom and mural work.",
-      who: "School Principal / Colleague",
-      role: "School name"
+      label: "Teaching",
+      title: "2 years as an Art Teacher",
+      text: "Taught drawing, colouring and craft to young children at Kids Sanskar Play School, in a cheerful and encouraging classroom."
     },
     {
-      placeholder: true,
-      quote: "Add a note from a parent about how their child enjoyed her art classes.",
-      who: "Parent",
-      role: "Art class"
+      label: "Classroom & murals",
+      title: "School walls that inspire",
+      text: "Painted school wall murals, including an APJ Abdul Kalam portrait and the 'Spread Your Wings' wall, to bring colour and messages into learning spaces."
     },
     {
-      placeholder: true,
-      quote: "Add a review from a bride or client about their makeup or mehndi experience.",
-      who: "Client",
-      role: "Makeup & Mehndi"
+      label: "Recognition",
+      title: "Exhibited and awarded",
+      text: "Six group exhibitions including a national-level show in New Delhi, Kala Mela 2021 award, and a painting selected at Rajya Lalit Kala Akademi, Lucknow."
     }
   ]
 };

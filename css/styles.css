@@ -413,6 +413,11 @@ section[id]{scroll-margin-top:56px}
 .testi b{display:block;line-height:1.2}.testi small{color:var(--muted)}
 .testi.is-ph{border-style:dashed;background:rgba(255,255,255,.5)}
 .testi.is-ph blockquote{color:var(--muted);font-style:italic}
+.testi.bring{padding:1.9rem 1.7rem}
+.testi.bring::before{content:none}
+.bring-label{display:inline-block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--saffron-deep);margin-bottom:.7rem}
+.testi.bring h3{font-size:1.55rem;color:var(--indigo-900);margin:0 0 .5rem;line-height:1.2}
+.testi.bring p{margin:0;color:var(--muted)}
 
 /* ==========================================================================
    CONTACT

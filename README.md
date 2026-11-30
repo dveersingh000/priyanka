@@ -52,7 +52,15 @@ Everything is in `data/site-config.js`:
 
 - `phone`, `whatsapp` (digits only, with country code, e.g. `918546064637`), `email`, `address`
 - `instagram`: her profile URL, e.g. `"https://www.instagram.com/her_handle/"`. Use `""` to hide all Instagram links.
-- `testimonials`: replace the placeholder quotes with real ones and set `placeholder: false`.
+- `testimonials`: empty by default, so the section shows **"What I bring"** (the `highlights` cards, taken from her resume). Add real quotes and it automatically switches to **"What people say"**:
+
+  ```js
+  testimonials: [
+    { quote: "Exactly what a real person said or wrote.", who: "Name", role: "Principal, School name" }
+  ],
+  ```
+
+  Only add words a real person has actually said, with their permission.
 - `resume`: to update the resume, replace `assets/docs/Priyanka_Yadav_Resume.pdf` (keep the same name or change the path).
 
 The contact form has no server: it opens WhatsApp (or the email app) with the message pre-filled.
