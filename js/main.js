@@ -264,7 +264,7 @@
         (function step(t) {
           var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
           en.target.textContent = Math.round(end * e);
-          if (p < 1) requestAnimationFrame(step);
+          if (p < 1) requestAnimationFrame(step); else en.target.parentNode.classList.add("counted");
         })(t0);
       });
     }, { threshold: .6 });
@@ -326,11 +326,12 @@
     var box = $("#lightbox");
     var img = $(".lb-img", box), title = $(".lb-title", box), meta = $(".lb-meta", box),
         blurb = $(".lb-blurb", box), count = $(".lb-count", box);
-    var closeBtn = $(".lb-close", box), prev = $(".lb-prev", box), next = $(".lb-next", box);
+    var closeBtn = $(".lb-close", box), prev = $(".lb-prev", box), next = $(".lb-next", box), cap = $(".lb-caption", box);
 
     function show() {
       var it = LB.list[LB.i];
       img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+      cap.style.animation = "none"; void cap.offsetWidth; cap.style.animation = "";
       img.src = it.src; img.alt = it.alt || it.title;
       if (it.w) { img.width = it.w; img.height = it.h; }
       title.textContent = it.title;
@@ -347,8 +348,15 @@
     }
     function go(d) { LB.i = (LB.i + d + LB.list.length) % LB.list.length; show(); }
     function close() {
-      box.hidden = true; document.body.classList.remove("lb-open");
-      if (LB.opener) LB.opener.focus();
+      if (box.classList.contains("closing")) return;
+      var done = function () {
+        box.classList.remove("closing");
+        box.hidden = true; document.body.classList.remove("lb-open");
+        if (LB.opener) LB.opener.focus();
+      };
+      if (reduceMotion) { done(); return; }
+      box.classList.add("closing");
+      setTimeout(done, 260);
     }
     window.openLightbox = function (list, index, opener) {
       LB.list = list; LB.i = index; LB.opener = opener || null;
@@ -449,7 +457,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "mural reveal"; b.setAttribute("data-tilt", "");
       b.setAttribute("aria-label", "View mural: " + m.title);
-      b.innerHTML = '<img src="assets/images/paintings/' + esc(m.file) + '" alt="' + esc("School mural: " + m.title) + '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async">' +
+      b.innerHTML = '<img src="assets/images/paintings/' + esc(m.file) + '" alt="' + esc("School mural: " + m.title) + '" width="' + m.w + '" height="' + m.h + '" data-parallax="-0.035" loading="lazy" decoding="async">' +
         '<div class="mural-cap"><h3>' + esc(m.title) + '</h3><p>' + esc(m.blurb) + '</p></div>';
       b.addEventListener("click", function () {
         window.openLightbox(MURALS.map(function (x) {

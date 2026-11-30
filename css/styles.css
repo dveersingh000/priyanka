@@ -536,8 +536,60 @@ body.lb-open{overflow:hidden}
   .beauty-tabs button{padding:.6rem 1.4rem}
 }
 
+/* ==========================================================================
+   POLISH LAYER: ornaments, shimmer, hover lift, footer finish
+   ========================================================================== */
+::selection{background:var(--saffron);color:var(--indigo-950)}
+.section-head.center .section-title::after,.why-head .section-title::after{content:"";display:block;width:150px;height:14px;margin:1.1rem auto 0;
+  background:radial-gradient(circle,var(--gold) 0 3.5px,transparent 4.5px) center/14px 14px no-repeat,
+  linear-gradient(90deg,transparent,var(--gold)) left center/calc(50% - 14px) 1.5px no-repeat,
+  linear-gradient(270deg,transparent,var(--gold)) right center/calc(50% - 14px) 1.5px no-repeat}
+.section-head.center .section-title{margin-bottom:.9rem}
+.skills,.beauty,.contact{box-shadow:inset 0 1px 0 rgba(243,216,144,.35)}
+.counter b{filter:drop-shadow(0 6px 16px rgba(243,216,144,.28));font-variant-numeric:lining-nums}
+.counter.counted b{animation:countPop .6s var(--ease)}
+@keyframes countPop{40%{transform:scale(1.12)}}
+@media (min-width:1081px){
+  .counter{position:relative}
+  .counter+.counter::before{content:"";position:absolute;left:-.75rem;top:12%;bottom:12%;width:1px;background:linear-gradient(180deg,transparent,rgba(243,216,144,.45),transparent)}
+}
+.footer{position:relative;background:radial-gradient(700px 260px at 50% 0,rgba(236,138,43,.12),transparent 70%),var(--indigo-950)}
+.footer-orn{height:14px;width:min(260px,70%);margin:0 auto;
+  background:radial-gradient(circle,var(--gold) 0 3.5px,transparent 4.5px) center/14px 14px no-repeat,
+  linear-gradient(90deg,transparent,var(--gold)) left center/calc(50% - 14px) 1.5px no-repeat,
+  linear-gradient(270deg,transparent,var(--gold)) right center/calc(50% - 14px) 1.5px no-repeat}
+.footer-role{margin:.7rem 0 0;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.footer-social{display:flex;justify-content:center;gap:.8rem}
+.footer-social a{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,216,144,.4);color:var(--gold-light);transition:background .3s,color .3s,transform .3s var(--ease),border-color .3s}
+.footer-social a:hover{background:var(--saffron);color:var(--indigo-950);border-color:var(--saffron);transform:translateY(-4px)}
+.footer-links a{position:relative;padding:.2rem 0}
+.footer-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-light);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.footer-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.to-top{transition:opacity .4s var(--ease),transform .4s var(--ease),background .3s,color .3s}
+.to-top:hover{background:var(--saffron);color:var(--indigo-950)}
+.lightbox.closing{animation:lbOut .26s var(--ease) forwards}
+.lightbox.closing .lb-figure{animation:lbFigOut .26s var(--ease) forwards}
+@keyframes lbOut{to{opacity:0}}
+@keyframes lbFigOut{to{transform:scale(.97)}}
+.lb-caption{animation:lbCap .6s .12s var(--ease) both}
+@keyframes lbCap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mural img{scale:1.12;translate:0 var(--py,0px)}
+@media (hover:none),(max-width:860px){.mural img{scale:1;translate:none}}
+@media (prefers-reduced-motion:no-preference){
+  .section-title em{padding:0 .06em;background-image:linear-gradient(100deg,var(--em-a,var(--maroon)) 0 38%,var(--em-b,#d4572b) 50%,var(--em-a,var(--maroon)) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:emShine 7s linear infinite}
+  .skills .section-title em,.beauty .section-title em,.contact .section-title em,.philosophy .section-title em{--em-a:var(--gold-light);--em-b:#fff}
+  @keyframes emShine{from{background-position:130% 0}to{background-position:-130% 0}}
+  .hero-actions .btn-gold::before{animation:btnSheen 5.5s 3s infinite}
+  @keyframes btnSheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .js :is(.why-card,.skill-card,.service,.testi,.exp-card,.award,.offer).reveal{transition:opacity .9s var(--ease),transform .9s var(--ease),translate .4s var(--ease),box-shadow .4s,border-color .4s,background .4s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s,0s}
+  :is(.why-card,.skill-card,.service,.testi,.exp-card,.award,.offer):hover{translate:0 -6px}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
+  .mural img{scale:1;translate:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .js .reveal{opacity:1;transform:none}
